@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html>
+     <head>
+	      <title>Mobileapp</title>
+		  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		  <style>
+		    *{
+			  margin: 0;
+			  padding: 0;
+			  box-sizing: border-box;
+			}
+			/* --------------------------- helper css ------------------- */
+			.container{
+			  width: 1100px;
+			  /*height: 500px;*/
+			  margin: 0px auto;
+			}
+			.row, .row::after, .row::before{
+			  display: table;
+			  clear: both;
+			  width: 100%;
+			}
+			div[class^='col-']{
+			  padding: 0 15px;
+			  float: left;
+			}
+			col-12{
+			  width: 100%;
+			}
+			col-7{
+			  width: calc(100 * 7 / 12);
+			}
+			.col-8{
+			 width: calc(100 * 8 / 12);
+			}
+			.col-4{
+			  width: calc(100 * 4 / 12);
+			}
+			.col-6{
+			  width: 50%;
+			}
+			.col-offset-2{
+			   margin-left: calc(100% * 2 / 12);
+			 }
+			.alignCenter{
+			    text-align: center;
+			  }
+			  
+			  .alignright{
+			    text-align: right;
+			  }
+			  
+			  .alignleft{
+			    text-align: left;
+			  }
+			  .mt-10{
+			    margin-top: 10;
+			  }
+			  .mt-20{
+			    margin-top: 20;
+			  }
+			  .mt-30{
+			    margin-top: 30;
+			  }
+			/*----------------------------------- hero section css -------------------------- */
+			.hero-section{
+			  background: linear-gradient(rgb(218, 51, 45, 0.5), rgb(218, 51, 45, 0.5)), url('./assets/image/mobbg.jpg');
+			  background-repeat: no-repeat;
+			  background-position: center;
+			  background-size: cover;
+			  background-attachment: fixed;
+			  height: 130vh;
+			  padding: 45px 0;
+			  overflow: hidden;
+			}
+			.hero-section header{
+			  margin-bottom: 54px;
+			}
+			.navbar ul{
+			  padding: 15px;
+			}
+			.navbar ul li{
+			  list-style: none;
+			  display: inline-block;
+			  margin-right: 10px;
+			}
+			.navbar ul li a{
+			  color: white;
+			  font-size: 15px;
+			  padding: 5px;
+			  font-weigth: 400;
+			  text-decoration: none;
+			  text-transform: uppercase;
+			  cursor: pointer;
+			  position: relative;
+			  
+			}
+			.navbar ul li a::after{
+			  content:'';
+			  height: 3px;
+			  width: 0;
+			  background-color: #fff;
+			  position: absolute;
+			  bottom: 0;
+			  left: 0;
+			  transition: all 0.7s linear;
+			}
+			.navbar ul li a:hover::after{
+			  width: 100%;
+			}
+			a, a:hover, a:focus, a:active, a:link{
+			  text-decoration: none;
+			  display: inline-block;
+			}
+			.cho-info h1{
+			  color: white;
+			  font-size: 42px;
+			  font-weight: bold;
+			  text-transform: uppercase;
+			  margin-bottom: 64px;
+			}
+			.cho-info p{
+			  color: white;
+			  font-size: 36px;
+			  font-weight: 400;
+			  margin-bottom: 50px;
+			}
+			.cho-info a{
+			  background-color: #282828;
+			  color: white;
+			  padding: 15px 50px 15px 35px;
+			  border-radius: 45px;
+			}
+			.cho-info a i{
+			  margin-right: 25px;
+			  font-size: 45px;
+			  vertical-align: middle;
+			}
+			
+            .hero-section .mobimg{
+			   position: relative;
+			 }
+			 .hero-section .mobimg img{
+			   position: absolute;
+			   right: 20px;
+			   top: -40px;
+			   border: 1px solid black;
+			   border-radius: 45px;
+			 }  
+/* --------------------------------------- hero-section end ------------------------------------- */
+/* ---------------------------------------------- app-feature start ---------------------------------- */
+            .app-feature{
+			  padding: 85px 0 108px;
+			}
+			
+			.app-feature .feature-heading h1{
+			  font-size: 52px;
+			  font-weight: bold;
+			  color: #8a8a8a;
+			  text-align: center;
+			  text-transform: uppercase;
+			  margin-bottom: 45px;
+			}
+			
+			.app-feature .feature-heading p{
+			  font-size: 22px;
+			  color: #3a3a3a;
+			  font-weight: 400;
+			  text-align: center;
+			  margin-bottom: 65px;
+			}
+			.feature-info figure{
+			  height: 180px;
+			  width: 180px;
+			  margin: 0 auto 35px;
+			  
+			}
+			.feature-info feature img{
+			  height: 100%;
+			  width: 100%;
+			  object-fit: cover;
+			  overflow: hidden;
+			}
+			.feature-info h2{
+			 font-size: 25px;
+			 font-weight: bold;
+			 color: #1a1a1a;
+			 text-transform: uppercase;
+			 text-align: center;
+			 margin-bottom: 45px;
+			}
+			.feature-info p{
+			 font-size: 18px;
+			 font-weight: 400;
+			 color: #646464;
+			 text-align: center;
+			 overflow: hidden;
+			}
+	/* --------------------------------------------- fruit section ------------------------------------ */
+	.fruit-section{
+	  padding: 200px 0 170px;
+	  background-image: url('./assets/image/choclate-img.jpg');
+	  background-repeat: no-repeat;
+	  background-size: cover;
+	  background-position: right;
+	  background-color: grey;
+	 /*background-attachment: fixed;*/
+	}
+	.primary-1{
+	  color: #d9332d;
+	}
+	.fruit-info h2{
+	  font-size: 52px;
+	  font-weight: bold;
+	  color: #fff;
+	  text-transform: uppercase;
+	  margin-bottom: 55px;
+	}
+	.fruit-info p{
+	  font-size: 24px;
+	  font-weight: 400;
+	  color: #585858;
+	  margin-bottom: 70px;
+	  width: 80%;
+	}
+	.fruit-info a{
+	  font-size: 16px;
+	  color: #fff;
+	  font-weight: bold;
+	  background-color: #d9332d;
+	  padding: 20px 25px;
+	  border-radius: 45px;
+	  text-transform: uppercase;
+	  transition: all 0.7s linear;
+	}
+	.fruit-info a:hover{
+	  color: #d9332d;
+	  background-color: #fff;
+	  border: 2px solid #d9332d;
+	}
+	/* ----------------------------------------- fruit-section end --------------------------- */
+	/* -------------------------------------- popularpost-section -------------------------- */
+	.popularpost-section{
+	  padding: 120px 0 150px;
+	  background-color: #2e2e38;
+	}
+	.popularpost-section .post-logo{
+	  margin-bottom: 60px;
+	}
+	.popularpost-section .f-list .box{
+	  width: 57px;
+	  height: 40px;
+	  background-color: #e74c3c;
+	}
+	.f-list h4{
+	  font-size: 20px;
+	  font-weight: bold;
+	  color: #fff;
+	  text-transform: capitalize;
+	  margin-bottom: 30px;
+	}
+	.f-list ul li{
+	  display: table;
+	  clear: both;
+	  width: 100%;
+	  margin-bottom: 25px;
+	}
+	.f-list ul li div{
+	  float: left;
+	}
+	.f-list .donut-info{
+	  margin-left: 15px;
+	  padding-top: 5px;
+	}
+	.f-list .donut-info p{
+	  font-size: 15px;
+	  color: #fff;
+	  font-weight: 400;
+	  margin-right: 75px;
+	  text-transform: capitalize;
+	}
+	.footer-list .tweet-list ul li{
+	  font-size: 15px;
+	  font-weight: 400;
+	  color: white;
+	}
+	.footer-list .tweet-list ul li p{
+	  font-size: 11px;
+	  color: white;
+	}
+	.footer-list .tweet-list ul{
+	  width: 70%;
+	}
+	.footer-list .tweet-list h4 p{
+	  
+	}
+		  </style>
+	 </head>
+	 <body>
+	    <section class="hero-section">
+		  <div class="container">
+		    <header>
+			  <div class="row">
+			     <div class="col-6">
+				   <div class="logo">
+				      <a href="index.html">
+					  <figure>
+					     <img src="./assets/image/mobileapp.png" title="logo">
+					  </figure>
+					   </a>
+				   </div>
+				 </div>
+				 <div class="col-6">
+				   <div class="navbar">
+				     <ul>
+					    <li><a href="javascript:;">home</a></li>
+						<li><a href="javascript:;">feature</a></li>
+						<li><a href="javascript:;">download</a></li>
+						<li><a href="javascript:;">blogs</a></li>
+						<li><a href="javascript:;">contact</a></li>
+					 </ul>
+				   </div>
+				 </div>
+			  </div>
+			</header>
+			
+			<div class="row">
+			  <div class="col-6">
+			    <div class="cho-info">
+				  <h1>Chocolate pudding dessert jelly</h1>
+				  <p>Fruitcake donut gummies. Candy liquorice biscuit. Sugar plum jelly gummi bears brownie toffee cupcake caramels brownie cookie.</p>
+				  <a href="javascript:;"><i class="fas fa-mobile-alt fa-2x"></i>Download on Appstore</a>
+				</div>
+			  </div>
+			  
+			  <div class="col-6">
+			  <div class="mob-img">
+			    <figure>
+			     <img src="./assets/image/moba.png" class="img">
+				</figure>
+			  </div>
+			  </div>
+			</div>
+		  </div>
+		</section>
+	<!-- ---------------------------- hero-section end ---------------------------------- -->
+
+     		<section class="app-feature">
+		    <div class="container">
+			   <div class="row">
+			      <div class="col-offset-2 col-8">
+				     <div class="feature-heading alignCenter">
+					    <h1>App Features</h1>
+						<p>Donut sesame snaps donut pie dessert chupa chups wafer dragée. Gummies fruitcake chupa chups cookie liquorice. Chocolate pudding dessert jelly fruitcake tart jelly wafer. Sweet roll carrot cake croissant.</p>
+					 </div>
+				  </div>
+			   </div>
+			     <div class="row">
+				    <div class="col-4">
+					  <div class="feature-info alignCenter">
+					    <figure>
+						   <img src="./assets/image/team-1.png" alt="img">
+						   <h2>scalable</h2>
+						   <p>Croissant ice cream macaroon cake. Dessert jelly beans candy cookie. Bear claw candy canes gingerbread caramels cake.
+						   Macaroon applicake gummi bears jelly marzipan.</p>
+						</figure>
+					  </div>
+					</div>
+					
+					
+					<div class="col-4">
+					  <div class="feature-info alignCenter">
+					    <figure>
+						   <img src="./assets/image/team-2.png" alt="img">
+						   <h2>instant</h2>
+						   <p>Croissant ice cream macaroon cake. Dessert jelly beans candy cookie. Bear claw candy canes gingerbread caramels cake.
+ 						   Macaroon applicake gummi bears jelly marzipa</p>
+						</figure>
+					  </div>
+					</div>
+					<div class="col-4">
+					  <div class="feature-info alignCenter">
+					    <figure>
+						   <img src="./assets/image/team-3.png" alt="img">
+						   <h2>something</h2>
+						   <p>Croissant ice cream macaroon cake. Dessert jelly beans candy cookie. Bear claw candy canes gingerbread caramels cake.
+  						   Macaroon applicake gummi bears jelly marzipan.</p>
+						</figure>
+					  </div>
+					</div>
+				 </div>
+			   </div>
+			</div>	 
+</section>
+	 <!-- ---------------------------------------fruit section ---------------------- -->
+	 
+	 <section class="fruit-section">
+	    <div class="container">
+		  <div class="row">
+		    <div class="col-7">
+			  <div class="fruit-info">
+			    <h2><span class="primary-1">chocolate</span>pudding <br>dessert jelly<span class="primary-1">fruit<br>cake tart jelly<br> wa</span>fer.</h2>
+					 <p>Donut cupcake lemon drops dragée liquorice apple pie powder.Topping sweet lollipop soufflé chocolate liquorice candy canes. </p>
+					 <a href="javascript:;">download</a>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	 </section>
+	 <!-- ------------------------------------ fruitsection end ----------------- -->
+	 
+	 
+	 <!-- -------------------------------------------- footer section ----------------- -->
+	 
+	 <section class="popularpost-section">
+	    <div class="container">
+		  <div class="row">
+		    <div class="col-12">
+			  <div class="post-logo">
+			    <a href="index.html">
+				  <img src="./assets/image/Mobileapp.png">
+				</a>
+			  </div>
+			</div>
+		  </div>
+		  
+		  <div class="row">
+		    <div class="col-4">
+			  <div class="f-list">
+			    <h4>Popular Post</h4>
+				<ul>
+				   <li>
+				     <div class="box"></div>
+					 <div class="donut-info">
+					   <p>I love Donut</p>
+					   <p>Borbone cakes</p>
+					 </div>
+				   </li>
+				   
+				    <li>
+				     <div class="box"></div>
+					 <div class="donut-info">
+					   <p>Candy FruitCake</p>
+					   <p>biscuit chupa chup</p>
+					 </div>
+				   </li>
+				   
+				    <li>
+				     <div class="box"></div>
+					 <div class="donut-info">
+					   <p>candy FruitCake</p>
+					   <p>biscuit chupa chup</p>
+					 </div>
+				   </li>
+				</ul>
+			  </div>
+			</div>
+		 
+		  
+		   
+			  <div class="col-4">
+			    <div class="footer-list tweet-list">
+				  <h4>suits on tweeter</h4>
+				  <ul class="w-70">
+				     <li>SedLex<p>10 hours ago</p></li>
+					 <li>sed to eiusmod tempor incdidunt ut labore et dolore magna aliqua.</li>
+					 <li>follow us</li>
+				  </ul>
+				</div>
+		      </div>
+		  
+		     <div class="col-4">
+			    <div class="footer-list tweet-list">
+				   <h4>About</h4>
+				   <p>Cheesecake tiramisu dragée gummies donut cotton candy ice cream I love halvah. Gummies croissant I love gummies gummies. Marshmallow I love gummies sugar plum jelly-o pie.</p>
+				</div>
+			 </div>
+		  
+		   </div>
+		</div>
+	 </section>
+	 </body>
+</html>
